@@ -1,0 +1,124 @@
+/* ============================================================
+   Linxicon — "Celestial Atlas"
+   An antique star chart, alive. Words are stars; meaning is the
+   constellation that joins them. Romantic serif (the poetry of
+   words) against an instrument mono (the measure of distance).
+   ============================================================ */
+
+:root {
+  /* ink & void */
+  --ink: #080a14;
+  --ink-2: #0c0f20;
+  --ink-3: #11152b;
+  --panel: rgba(16, 20, 42, 0.62);
+  --panel-line: rgba(150, 168, 224, 0.16);
+
+  /* stars & light */
+  --star: #eaeefb;
+  --star-dim: #93a0cf;
+  --gold: #f0c674;
+  --gold-bright: #ffe6ad;
+  --line: #6f86c9;
+  --cyan: #74e3da;
+
+  /* text */
+  --parchment: #e8e3d4;
+  --muted: #7c84a6;
+  --danger: #ff9e8d;
+
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --mono: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  color-scheme: dark;
+  color: var(--parchment);
+  background: var(--ink);
+  font-family: var(--mono);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  position: relative;
+  background-color: var(--ink);
+  /* a deep field with a soft galactic glow off-center, plus two
+     faint distant nebulae in gold and cyan to echo the targets */
+  background-image:
+    radial-gradient(1200px 800px at 78% -10%, rgba(240, 198, 116, 0.07), transparent 60%),
+    radial-gradient(1000px 900px at 8% 112%, rgba(116, 227, 218, 0.06), transparent 55%),
+    radial-gradient(140% 120% at 50% 0%, var(--ink-3), var(--ink) 60%);
+  overflow: hidden;
+}
+
+/* layered starfield — three parallax planes painted with radial dots */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, rgba(234, 238, 251, 0.9), transparent 60%),
+    radial-gradient(1.2px 1.2px at 70% 18%, rgba(234, 238, 251, 0.7), transparent 60%),
+    radial-gradient(1.6px 1.6px at 42% 72%, rgba(255, 230, 173, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 86% 64%, rgba(234, 238, 251, 0.55), transparent 60%),
+    radial-gradient(1.1px 1.1px at 12% 84%, rgba(234, 238, 251, 0.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 58% 44%, rgba(116, 227, 218, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 33% 12%, rgba(234, 238, 251, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 91% 32%, rgba(234, 238, 251, 0.65), transparent 60%);
+  background-repeat: repeat;
+  background-size: 540px 540px;
+  opacity: 0.9;
+  animation: drift 240s linear infinite;
+}
+
+/* fine film grain over everything for an engraved-vellum feel */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-540px, -270px, 0); }
+}
+
+#app {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+}
+
+::selection {
+  background: rgba(240, 198, 116, 0.28);
+  color: var(--gold-bright);
+}
+
+/* honour reduced-motion: still the sky */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
